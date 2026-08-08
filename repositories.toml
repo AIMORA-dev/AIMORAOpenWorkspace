@@ -1,0 +1,58 @@
+schema = "aimora-open-workspace-v1"
+private_solver_included = false
+private_validation_included = false
+
+[[repository]]
+name = "AIMORAProject.jl"
+url = "https://github.com/AIMORA-dev/AIMORAProject.jl.git"
+role = "canonical_project"
+
+[[repository]]
+name = "AIMORAFormats.jl"
+url = "https://github.com/AIMORA-dev/AIMORAFormats.jl.git"
+role = "open_text_formats"
+
+[[repository]]
+name = "AIMORALayout.jl"
+url = "https://github.com/AIMORA-dev/AIMORALayout.jl.git"
+role = "deterministic_layout"
+
+[[repository]]
+name = "AIMORAService.jl"
+url = "https://github.com/AIMORA-dev/AIMORAService.jl.git"
+role = "public_service"
+
+[[repository]]
+name = "AIMORAStudio"
+url = "https://github.com/AIMORA-dev/AIMORAStudio.git"
+role = "typescript_studio"
+
+[[repository]]
+name = "AIMORASymbols"
+url = "https://github.com/AIMORA-dev/AIMORASymbols.git"
+role = "public_symbols"
+
+[[repository]]
+name = "AIMORAVisuals.jl"
+url = "https://github.com/AIMORA-dev/AIMORAVisuals.jl.git"
+role = "visual_semantics"
+
+[[repository]]
+name = "AIMORAReporting.jl"
+url = "https://github.com/AIMORA-dev/AIMORAReporting.jl.git"
+role = "semantic_reporting"
+
+[[repository]]
+name = "AIMORAReportTemplates"
+url = "https://github.com/AIMORA-dev/AIMORAReportTemplates.git"
+role = "report_templates"
+
+[[repository]]
+name = "AIMORAMockSolver.jl"
+url = "https://github.com/AIMORA-dev/AIMORAMockSolver.jl.git"
+role = "solver_contract_test_double"
+
+[[repository]]
+name = "AIMORAReferenceModels.jl"
+url = "https://github.com/AIMORA-dev/AIMORAReferenceModels.jl.git"
+role = "independent_reference_models"

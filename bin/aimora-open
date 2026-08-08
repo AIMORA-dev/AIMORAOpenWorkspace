@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+set -eu
+
+workspace_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+test -f "$workspace_root/repositories.toml"
+test ! -e "$workspace_root/AIMORA.jl/src/solvers"
+printf '%s\n' "AIMORA open workspace scaffold: public repository registry present; private solver absent."
