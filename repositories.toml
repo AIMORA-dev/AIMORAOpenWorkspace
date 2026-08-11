@@ -1,128 +1,33 @@
-schema = "aimora-open-workspace-v2"
-component_root = "components"
-default_profiles = []
-private_solver_included = false
-private_validation_included = false
-recursive_clones_allowed = false
-licence = "PolyForm-Noncommercial-1.0.0"
-
-[[profile]]
-id = "engine"
-description = "Public Julia engine, cases, catalogs, and independent analytical models."
-repositories = ["AIMORA.jl", "AIMORACases.jl", "AIMORACatalogs.jl", "AIMORAReferenceModels.jl"]
-
-[[profile]]
-id = "platform"
-description = "Canonical project, formats, layout, service, Studio, and symbol development."
-repositories = ["AIMORAProject.jl", "AIMORAFormats.jl", "AIMORALayout.jl", "AIMORAService.jl", "AIMORAStudio", "AIMORASymbols"]
-
-[[profile]]
-id = "publication"
-description = "Visual semantics, semantic reporting, templates, and public documentation."
-repositories = ["AIMORAVisuals.jl", "AIMORAReporting.jl", "AIMORAReportTemplates", "AIMORADocs"]
-
-[[profile]]
-id = "community"
-description = "Organization profile and contributor guidance."
-repositories = ["AIMORACommunity"]
-
-[[profile]]
-id = "historical-oracle"
-description = "Optional compiled historical BPA reference; never part of production."
-repositories = ["BPAEMTPReference.jl"]
+schema = "aimora-open-workspace-v3"
+gitlinks_authoritative = true
+root_level_submodules = true
+recursive_submodules_allowed = false
+optional_production_backend = "unavailable"
 
 [[repository]]
 name = "AIMORA.jl"
+path = "AIMORA.jl"
 url = "https://github.com/AIMORA-dev/AIMORA.jl.git"
-branch = "main"
-role = "public_engine_api_models_and_studies"
+visibility = "public"
+role = "engine_api_models_studies_and_backend_contract"
 
 [[repository]]
-name = "AIMORACases.jl"
-url = "https://github.com/AIMORA-dev/AIMORACases.jl.git"
-branch = "main"
-role = "executable_public_cases"
+name = "AIMORAPlatform"
+path = "AIMORAPlatform"
+url = "https://github.com/AIMORA-dev/AIMORAPlatform.git"
+visibility = "public"
+role = "project_formats_layout_service_visual_reporting_and_symbols"
 
 [[repository]]
-name = "AIMORACatalogs.jl"
-url = "https://github.com/AIMORA-dev/AIMORACatalogs.jl.git"
-branch = "main"
-role = "study_aware_equipment_catalogs"
-
-[[repository]]
-name = "AIMORAReferenceModels.jl"
-url = "https://github.com/AIMORA-dev/AIMORAReferenceModels.jl.git"
-branch = "main"
-role = "independent_analytical_models"
-
-[[repository]]
-name = "AIMORAProject.jl"
-url = "https://github.com/AIMORA-dev/AIMORAProject.jl.git"
-branch = "main"
-role = "canonical_open_text_project"
-
-[[repository]]
-name = "AIMORAFormats.jl"
-url = "https://github.com/AIMORA-dev/AIMORAFormats.jl.git"
-branch = "main"
-role = "formats_migrations_and_imports"
-
-[[repository]]
-name = "AIMORALayout.jl"
-url = "https://github.com/AIMORA-dev/AIMORALayout.jl.git"
-branch = "main"
-role = "deterministic_diagram_layout"
-
-[[repository]]
-name = "AIMORAService.jl"
-url = "https://github.com/AIMORA-dev/AIMORAService.jl.git"
-branch = "main"
-role = "versioned_public_service_protocol"
+name = "AIMORAResources"
+path = "AIMORAResources"
+url = "https://github.com/AIMORA-dev/AIMORAResources.git"
+visibility = "public"
+role = "cases_catalogues_references_reports_docs_teaching_and_provenance"
 
 [[repository]]
 name = "AIMORAStudio"
+path = "AIMORAStudio"
 url = "https://github.com/AIMORA-dev/AIMORAStudio.git"
-branch = "main"
-role = "typescript_user_interfaces"
-
-[[repository]]
-name = "AIMORASymbols"
-url = "https://github.com/AIMORA-dev/AIMORASymbols.git"
-branch = "main"
-role = "semantic_svg_symbols"
-
-[[repository]]
-name = "AIMORAVisuals.jl"
-url = "https://github.com/AIMORA-dev/AIMORAVisuals.jl.git"
-branch = "main"
-role = "renderer_neutral_visual_semantics"
-
-[[repository]]
-name = "AIMORAReporting.jl"
-url = "https://github.com/AIMORA-dev/AIMORAReporting.jl.git"
-branch = "main"
-role = "semantic_report_execution"
-
-[[repository]]
-name = "AIMORAReportTemplates"
-url = "https://github.com/AIMORA-dev/AIMORAReportTemplates.git"
-branch = "main"
-role = "report_templates_and_assets"
-
-[[repository]]
-name = "AIMORADocs"
-url = "https://github.com/AIMORA-dev/AIMORADocs.git"
-branch = "main"
-role = "public_product_documentation"
-
-[[repository]]
-name = "AIMORACommunity"
-url = "https://github.com/AIMORA-dev/.github.git"
-branch = "main"
-role = "organization_community_guidance"
-
-[[repository]]
-name = "BPAEMTPReference.jl"
-url = "https://github.com/AIMORA-dev/BPAEMTPReference.jl.git"
-branch = "main"
-role = "optional_historical_compiled_oracle"
+visibility = "public"
+role = "browser_desktop_and_vscode_clients"

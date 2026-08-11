@@ -1,65 +1,12 @@
 [submodule "AIMORA.jl"]
-	path = components/AIMORA.jl
+	path = AIMORA.jl
 	url = https://github.com/AIMORA-dev/AIMORA.jl.git
-	branch = main
-	fetchRecurseSubmodules = false
-[submodule "AIMORACases.jl"]
-	path = components/AIMORACases.jl
-	url = https://github.com/AIMORA-dev/AIMORACases.jl.git
-	branch = main
-[submodule "AIMORACatalogs.jl"]
-	path = components/AIMORACatalogs.jl
-	url = https://github.com/AIMORA-dev/AIMORACatalogs.jl.git
-	branch = main
-[submodule "AIMORAReferenceModels.jl"]
-	path = components/AIMORAReferenceModels.jl
-	url = https://github.com/AIMORA-dev/AIMORAReferenceModels.jl.git
-	branch = main
-[submodule "AIMORAProject.jl"]
-	path = components/AIMORAProject.jl
-	url = https://github.com/AIMORA-dev/AIMORAProject.jl.git
-	branch = main
-[submodule "AIMORAFormats.jl"]
-	path = components/AIMORAFormats.jl
-	url = https://github.com/AIMORA-dev/AIMORAFormats.jl.git
-	branch = main
-[submodule "AIMORALayout.jl"]
-	path = components/AIMORALayout.jl
-	url = https://github.com/AIMORA-dev/AIMORALayout.jl.git
-	branch = main
-[submodule "AIMORAService.jl"]
-	path = components/AIMORAService.jl
-	url = https://github.com/AIMORA-dev/AIMORAService.jl.git
-	branch = main
+[submodule "AIMORAPlatform"]
+	path = AIMORAPlatform
+	url = https://github.com/AIMORA-dev/AIMORAPlatform.git
+[submodule "AIMORAResources"]
+	path = AIMORAResources
+	url = https://github.com/AIMORA-dev/AIMORAResources.git
 [submodule "AIMORAStudio"]
-	path = components/AIMORAStudio
+	path = AIMORAStudio
 	url = https://github.com/AIMORA-dev/AIMORAStudio.git
-	branch = main
-[submodule "AIMORASymbols"]
-	path = components/AIMORASymbols
-	url = https://github.com/AIMORA-dev/AIMORASymbols.git
-	branch = main
-[submodule "AIMORAVisuals.jl"]
-	path = components/AIMORAVisuals.jl
-	url = https://github.com/AIMORA-dev/AIMORAVisuals.jl.git
-	branch = main
-[submodule "AIMORAReporting.jl"]
-	path = components/AIMORAReporting.jl
-	url = https://github.com/AIMORA-dev/AIMORAReporting.jl.git
-	branch = main
-[submodule "AIMORAReportTemplates"]
-	path = components/AIMORAReportTemplates
-	url = https://github.com/AIMORA-dev/AIMORAReportTemplates.git
-	branch = main
-[submodule "AIMORADocs"]
-	path = components/AIMORADocs
-	url = https://github.com/AIMORA-dev/AIMORADocs.git
-	branch = main
-[submodule "AIMORACommunity"]
-	path = components/AIMORACommunity
-	url = https://github.com/AIMORA-dev/.github.git
-	branch = main
-[submodule "BPAEMTPReference.jl"]
-	path = components/BPAEMTPReference.jl
-	url = https://github.com/AIMORA-dev/BPAEMTPReference.jl.git
-	branch = main

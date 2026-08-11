@@ -1,6 +1,8 @@
 # Contributing
 
-Contributions must keep selection opt-in, use nonrecursive public clones, preserve every child repository's independent history and licence, avoid private solver/validation/evidence paths, and add public boundary tests. Registry additions require one distinct owner role and must not create a duplicate workspace or a second implementation of another component's responsibility.
+Use the workspace only for public contributor orchestration. Implement code, tests, cases, documentation, and client changes in the canonical child repository, publish that child first, then update its Gitlink and regenerate `workspace.lock.toml` here.
+
+Run `bin/aimora-open status`, `bin/aimora-open test`, and `bin/aimora-open verify-lock` before proposing a workspace change. Keep all four Gitlinks at the repository root, do not add nested submodules or branch-following entries, and do not add credentials, nonpublic URLs, held-out evidence, machine-specific paths, generated caches, or copies of child content.
 
 ## Contribution licence
 

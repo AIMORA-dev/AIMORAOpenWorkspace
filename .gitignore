@@ -1,2 +1,6 @@
-__pycache__/
-*.pyc
+.aimora/
+environments/*/Manifest.toml
+environments/*/LocalPreferences.toml
+node_modules/
+*.log
+*.tmp

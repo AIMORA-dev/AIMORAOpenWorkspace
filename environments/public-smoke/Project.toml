@@ -1,0 +1,14 @@
+[deps]
+AIMORA = "bb4e3f50-0ac0-4ed3-9c38-7355ab8ea495"
+AIMORACases = "c2d99356-2241-4b88-ae11-80a94b927354"
+AIMORACatalogs = "2b6c9f6e-dc5c-4462-b175-cd3ce62f4f80"
+AIMORAFormats = "55f26d86-12d8-41b3-b163-188390d0187e"
+AIMORALayout = "6f047e7d-bf2a-40ac-a20c-c55cfda68ba0"
+AIMORAProject = "6e87310f-3ba6-4e69-9b4a-8a1fcbcc0c12"
+AIMORAReferenceModels = "6a268073-c1b2-474c-bd10-49e12d1609a5"
+AIMORAReporting = "79e9649d-112a-4870-83df-912117092548"
+AIMORAService = "54bbdfc6-6134-4d5a-90dd-4d1a26642ec2"
+AIMORAVisuals = "60d64674-9081-4077-878f-44c1107ce075"
+
+[compat]
+julia = "1.10"

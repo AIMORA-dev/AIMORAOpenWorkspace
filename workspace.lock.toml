@@ -1,0 +1,27 @@
+schema = "aimora-open-workspace-lock-v1"
+generated_from_gitlinks = true
+workspace_commit = "uncommitted"
+
+[[child]]
+name = "AIMORA.jl"
+path = "AIMORA.jl"
+visibility = "public"
+commit = "82a09f576d72366128a5cd3277566803a456b1c5"
+
+[[child]]
+name = "AIMORAPlatform"
+path = "AIMORAPlatform"
+visibility = "public"
+commit = "04f9e7e25bfbb7c149d03fdb5e7fbf696169ad2d"
+
+[[child]]
+name = "AIMORAResources"
+path = "AIMORAResources"
+visibility = "public"
+commit = "6b9ce3358c45eb331cad9f290d82f31fd9bf5944"
+
+[[child]]
+name = "AIMORAStudio"
+path = "AIMORAStudio"
+visibility = "public"
+commit = "c01a140e3ddc7f13fb98f5063ed973bac3e364cf"

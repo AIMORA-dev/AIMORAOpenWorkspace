@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {"path": "."},
+    {"path": "AIMORA.jl"},
+    {"path": "AIMORAPlatform"},
+    {"path": "AIMORAResources"},
+    {"path": "AIMORAStudio"}
+  ],
+  "settings": {
+    "julia.environmentPath": "${workspaceFolder}/environments/public-smoke",
+    "search.exclude": {
+      "**/.aimora/cache": true,
+      "**/node_modules": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {"label": "AIMORA: doctor", "type": "shell", "command": "julia bin/aimora-open.jl doctor", "problemMatcher": []},
+      {"label": "AIMORA: status", "type": "shell", "command": "julia bin/aimora-open.jl status", "problemMatcher": []},
+      {"label": "AIMORA: public tests", "type": "shell", "command": "julia bin/aimora-open.jl test", "problemMatcher": []},
+      {"label": "AIMORA: Studio", "type": "shell", "command": "npm --prefix AIMORAStudio test", "problemMatcher": []}
+    ]
+  }
+}

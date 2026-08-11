@@ -1,0 +1,33 @@
+schema = "aimora-open-repository-graph-v1"
+root_level_gitlinks = 4
+nested_gitlinks = 0
+gitlinks_authoritative = true
+
+[[edge]]
+parent = "AIMORAOpenWorkspace"
+child = "AIMORA.jl"
+path = "AIMORA.jl"
+visibility = "public"
+
+[[edge]]
+parent = "AIMORAOpenWorkspace"
+child = "AIMORAPlatform"
+path = "AIMORAPlatform"
+visibility = "public"
+
+[[edge]]
+parent = "AIMORAOpenWorkspace"
+child = "AIMORAResources"
+path = "AIMORAResources"
+visibility = "public"
+
+[[edge]]
+parent = "AIMORAOpenWorkspace"
+child = "AIMORAStudio"
+path = "AIMORAStudio"
+visibility = "public"
+
+[boundary]
+production_backend = "optional and unavailable in this workspace"
+held_out_qualification = "not included"
+restricted_content = "not included"
