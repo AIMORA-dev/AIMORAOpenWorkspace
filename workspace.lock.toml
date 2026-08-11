@@ -6,22 +6,22 @@ workspace_commit = "uncommitted"
 name = "AIMORA.jl"
 path = "AIMORA.jl"
 visibility = "public"
-commit = "82a09f576d72366128a5cd3277566803a456b1c5"
+commit = "8a5630e5af4a4be0810bc69efdb7027a5442c48a"
 
 [[child]]
 name = "AIMORAPlatform"
 path = "AIMORAPlatform"
 visibility = "public"
-commit = "04f9e7e25bfbb7c149d03fdb5e7fbf696169ad2d"
+commit = "de1edf6f1ccb9907a99039727413800c47b60e11"
 
 [[child]]
 name = "AIMORAResources"
 path = "AIMORAResources"
 visibility = "public"
-commit = "6b9ce3358c45eb331cad9f290d82f31fd9bf5944"
+commit = "90db83d6ad6263f10c9e7c867704189ecc9f5e97"
 
 [[child]]
 name = "AIMORAStudio"
 path = "AIMORAStudio"
 visibility = "public"
-commit = "c01a140e3ddc7f13fb98f5063ed973bac3e364cf"
+commit = "7e6c0d22596a80fb89552927a4d978ac4bc7db39"
