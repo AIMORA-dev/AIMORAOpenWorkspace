@@ -12,7 +12,7 @@ commit = "8a5630e5af4a4be0810bc69efdb7027a5442c48a"
 name = "AIMORAPlatform"
 path = "AIMORAPlatform"
 visibility = "public"
-commit = "de1edf6f1ccb9907a99039727413800c47b60e11"
+commit = "06e3a3911240ed8c8948a61fc1e285dfe16904d3"
 
 [[child]]
 name = "AIMORAResources"
