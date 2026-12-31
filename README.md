@@ -1,15 +1,13 @@
-# AIMORA Open Workspace
+# AIMORA public workspace
 
-`AIMORAOpenWorkspace` is the reproducible public contributor launcher for AIMORA. It pins four public repositories as direct root-level Git submodules:
+[![Workspace CI](https://github.com/AIMORA-dev/AIMORAOpenWorkspace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AIMORA-dev/AIMORAOpenWorkspace/actions/workflows/ci.yml)
+[Revision lock](workspace.lock.toml) · [Repository graph](repository-graph.toml) · [Engineering manual](https://aimora-dev.github.io/AIMORAResources/)
 
-```text
-AIMORA.jl
-AIMORAPlatform
-AIMORAResources
-AIMORAStudio
-```
+Use this workspace to reproduce a particular combination of the engine, project infrastructure, engineering resources and client protocol. If you only want to run the public inverter model, follow the [single-package example](https://github.com/AIMORA-dev/AIMORA.jl#first-simulation).
 
-Clone and initialize the exact accepted revisions:
+## Set up a contributor checkout
+
+The workspace workflow uses Git, Julia 1.10 and Node.js 22 with npm. From a shell with those tools available, run the following.
 
 ```bash
 git clone https://github.com/AIMORA-dev/AIMORAOpenWorkspace.git
@@ -19,20 +17,22 @@ bin/aimora-open doctor
 bin/aimora-open test
 ```
 
-PowerShell users can invoke `bin/aimora-open.ps1`; every operation is also available directly through `julia bin/aimora-open.jl`. Gitlinks are authoritative and `workspace.lock.toml` mirrors them. Initialization never follows branch heads and never requires access to nonpublic repositories.
+On Windows use `bin/aimora-open.ps1` or run `julia bin/aimora-open.jl doctor` and substitute the desired command. A missing production backend is expected. The public checks require no private repository access.
 
-The public engine loads without the optional production backend. Project, format, model, reference, report, and Studio development remain available, while a production solve request returns a typed unavailable-backend result.
+## Compatibility
 
-## Repository responsibilities
+Git submodule entries identify the exact revisions. [The lock file](workspace.lock.toml) mirrors them. These links open the pinned code, which may predate the current repository homepages.
 
-| Repository | Responsibility |
-| --- | --- |
-| `AIMORA.jl` | Public engine/API, physical models, studies, result contracts, and backend interface |
-| `AIMORAPlatform` | Project, formats, layout, service, visual, reporting, and symbol owners |
-| `AIMORAResources` | Cases, catalogues, reference models, historical references, reports, docs, teaching, and provenance |
-| `AIMORAStudio` | Browser, desktop, and VS Code clients |
+| Component | Pinned revision | Responsibility |
+| --- | --- | --- |
+| Engine | [8a5630e](https://github.com/AIMORA-dev/AIMORA.jl/tree/8a5630e5af4a4be0810bc69efdb7027a5442c48a) | Public model and study interface |
+| Platform | [06e3a39](https://github.com/AIMORA-dev/AIMORAPlatform/tree/06e3a3911240ed8c8948a61fc1e285dfe16904d3) | Project, formats and reporting packages |
+| Resources | [90db83d](https://github.com/AIMORA-dev/AIMORAResources/tree/90db83d6ad6263f10c9e7c867704189ecc9f5e97) | Cases, catalogs, reference models and documentation |
+| Studio | [7e6c0d2](https://github.com/AIMORA-dev/AIMORAStudio/tree/7e6c0d22596a80fb89552927a4d978ac4bc7db39) | Client message format |
 
-Each child keeps its own history, licences, notices, APIs, tests, and release lifecycle. No child contains another active workspace submodule.
+The [setup script](tools/setup-environment.jl) uses package directory names such as `AIMORAProject.jl`. Later platform and resource revisions use shorter directory names. Keep the four pins together. To reproduce an issue, include the workspace commit, `git submodule status` and the diagnostic output with any local paths redacted.
+
+[Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [Citation](CITATION.cff)
 
 ## Licence
 
