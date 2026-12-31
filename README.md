@@ -3,7 +3,7 @@
 [![Workspace CI](https://github.com/AIMORA-dev/AIMORAOpenWorkspace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AIMORA-dev/AIMORAOpenWorkspace/actions/workflows/ci.yml)
 [Revision lock](workspace.lock.toml) · [Repository graph](repository-graph.toml) · [Engineering manual](https://aimora-dev.github.io/AIMORAResources/)
 
-Use this workspace to reproduce a particular combination of the engine, project infrastructure, engineering resources and client protocol. If you only want to run the public inverter model, follow the [single-package example](https://github.com/AIMORA-dev/AIMORA.jl#first-simulation).
+Use this workspace to reproduce a particular combination of the engine, project infrastructure, engineering resources and client protocol. For a single-package installation, follow the [project setup guide](https://github.com/AIMORA-dev/AIMORA.jl#set-up-a-project).
 
 ## Set up a contributor checkout
 
