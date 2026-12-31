@@ -5,6 +5,8 @@
 
 Use this workspace to reproduce a particular combination of the engine, project infrastructure, engineering resources and client protocol. For a single-package installation, follow the [project setup guide](https://github.com/AIMORA-dev/AIMORA.jl#set-up-a-project).
 
+For a first study, [inspect the switching example](https://aimora-dev.github.io/switching/) or [download the guided lessons](https://aimora-dev.github.io/AIMORAResources/example-catalog/). Neither requires a workspace checkout. Use the pinned workspace when reproducing a cross-repository issue.
+
 ## Set up a contributor checkout
 
 The workspace workflow uses Git, Julia 1.10 and Node.js 22 with npm. From a shell with those tools available, run the following.
