@@ -204,14 +204,40 @@ function test_workspace()
     return nothing
 end
 
+const ACCOUNT_URL = "https://aimora-access.ahmelkholy.workers.dev/account"
+
+function simulate(arguments)
+    script = abspath(first(arguments))
+    isfile(script) && endswith(lowercase(script), ".jl") || error("Choose an existing .jl study script.")
+    home = get(ENV, "AIMORA_RUNTIME_HOME", "")
+    isabspath(home) || error("Set AIMORA_RUNTIME_HOME to the installed runtime folder. Sign in at $ACCOUNT_URL")
+    Sys.iswindows() || error("The licensed runtime currently requires Windows x64.")
+    exe = joinpath(home, "runtime", "bin", "julia.exe")
+    image = joinpath(dirname(exe), "aimora.dll")
+    project = joinpath(home, "environment")
+    all(isfile, (exe, image, joinpath(project, "Project.toml"))) ||
+        error("Incomplete AIMORA installation. Check AIMORA_RUNTIME_HOME.")
+    guard = joinpath(@__DIR__, "licensed-study.jl")
+    command = Cmd([exe, "--startup-file=no", "--history-file=no", "--sysimage=$image",
+                   "--project=$project", "-L", guard, "--", script, arguments[2:end]...])
+    depot = joinpath(ENV["LOCALAPPDATA"], "AIMORA", "depot")
+    process = run(ignorestatus(addenv(command, "JULIA_DEPOT_PATH" => depot * ";",
+                                    "JULIA_LOAD_PATH" => "@;@stdlib")))
+    return Int(process.exitcode)
+end
+
 function usage()
-    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test>")
+    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test|account|simulate study.jl [args...]>")
 end
 
 function main(arguments)
     isempty(arguments) && (usage(); return 2)
     command = first(arguments)
-    if command == "init" && length(arguments) == 1
+    if command == "account" && length(arguments) == 1
+        println(ACCOUNT_URL)
+    elseif command == "simulate" && length(arguments) >= 2
+        return simulate(arguments[2:end])
+    elseif command == "init" && length(arguments) == 1
         initialize_workspace()
     elseif command == "doctor" && length(arguments) == 1
         doctor()

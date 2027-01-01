@@ -67,3 +67,19 @@ end
     @test !occursin("AIMORASolvers", public_metadata)
     @test !occursin("src/solvers", public_metadata)
 end
+
+@testset "Account and licensed study launcher" begin
+    cli = joinpath(WORKSPACE_ROOT, "bin", "aimora-open.jl")
+    command = `$(Base.julia_cmd()) --startup-file=no $cli`
+    @test strip(read(`$command account`, String)) == "https://aimora-access.ahmelkholy.workers.dev/account"
+    mktempdir() do directory
+        script = joinpath(directory, "test study.jl")
+        marker = joinpath(directory, "unexpected")
+        write(script, "touch(ARGS[1])")
+        for home in ("", "relative", directory)
+            attempt = addenv(`$command simulate $script $marker`, "AIMORA_RUNTIME_HOME" => home)
+            @test !success(pipeline(attempt, stderr=devnull))
+            @test !isfile(marker)
+        end
+    end
+end
