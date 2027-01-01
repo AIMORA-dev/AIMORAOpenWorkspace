@@ -26,13 +26,15 @@ On Windows use `bin/aimora-open.ps1` or run `julia bin/aimora-open.jl doctor` an
 You can clone the workspace, edit models and run public tests without an account. The optional `simulate` command requires a separate licensed Windows x64 installation. Integration testing is pending. This checkout includes no production runtime.
 
 1. [Sign in to AIMORA Center](https://aimora-access.ahmelkholy.workers.dev/account) and request access. Research use requires approval. Industry also requires confirmed payment.
-2. Once you receive the Windows package, run its `Activate.cmd` and accept your agreement in Center. Activation is tied to this Windows installation for the approved three or twelve months.
+2. Once you receive the Windows package, accept your agreement in Center during activation. Activation is tied to this Windows installation for the approved three or twelve months.
 3. In PowerShell, set the installation directory and select a trusted Julia study script. Replace both example paths with your own.
 
 ```powershell
 $env:AIMORA_RUNTIME_HOME = 'C:\Program Files\AIMORA'
 .\bin\aimora-open.ps1 simulate 'C:\Studies\switching.jl'
 ```
+
+In an interactive Windows terminal, the first study opens the activation assistant if no license is installed. To renew or replace an activation, use `./bin/aimora-open.ps1 activate`. Automated jobs require prior activation and never open a browser.
 
 The command runs the script with the installed engine and project. Local edits to the pinned engine do not affect that run. If activation fails, the study stops. Use `bin/aimora-open account` to find the account page.
 
