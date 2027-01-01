@@ -217,7 +217,7 @@ function activate(home; renew=false, ensure=false, software=false)
     assistant = joinpath(home, "Activate.ps1")
     isfile(assistant) || error("Missing Windows activation assistant. Check AIMORA_RUNTIME_HOME.")
     powershell = joinpath(ENV["SystemRoot"], "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
-    args = [powershell, "-NoProfile", "-File", assistant]
+    args = [powershell, "-NoProfile", "-ExecutionPolicy", "AllSigned", "-File", assistant]
     any(key -> haskey(ENV,key), ("CI","AIMORA_UNATTENDED")) &&
         error("Use a preactivated runtime in unattended jobs.")
     renew && push!(args, "-Renew")
