@@ -213,12 +213,16 @@ function installation()
     return home
 end
 
-function activate(home; renew=false)
+function activate(home; renew=false, ensure=false, software=false)
     assistant = joinpath(home, "Activate.ps1")
     isfile(assistant) || error("Missing Windows activation assistant. Check AIMORA_RUNTIME_HOME.")
     powershell = joinpath(ENV["SystemRoot"], "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
     args = [powershell, "-NoProfile", "-File", assistant]
+    any(key -> haskey(ENV,key), ("CI","AIMORA_UNATTENDED")) &&
+        error("Use a preactivated runtime in unattended jobs.")
     renew && push!(args, "-Renew")
+    ensure && push!(args, "-Ensure")
+    software && push!(args, "-Software")
     run(Cmd(args))
 end
 
@@ -233,10 +237,10 @@ function simulate(arguments)
         error("Incomplete AIMORA installation. Check AIMORA_RUNTIME_HOME.")
     license = joinpath(ENV["LOCALAPPDATA"], "AIMORA", "aimora.lic")
     if !isfile(license)
-        if stdin isa Base.TTY && !haskey(ENV, "CI")
-            activate(home)
+        if stdin isa Base.TTY && !haskey(ENV, "CI") && !haskey(ENV, "AIMORA_UNATTENDED")
+            activate(home; ensure=true)
         else
-            println(stderr, "Run Activate.cmd or aimora-open activate before running a study.")
+            error("Run Activate.cmd or aimora-open activate before running a study.")
         end
     end
     # The runtime performs all authorization, including after the assistant exits.
@@ -250,7 +254,7 @@ function simulate(arguments)
 end
 
 function usage()
-    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test|account|activate|renew|simulate study.jl [args...]>")
+    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test|account|activate [--software]|renew|simulate study.jl [args...]>")
 end
 
 function main(arguments)
@@ -258,8 +262,8 @@ function main(arguments)
     command = first(arguments)
     if command == "account" && length(arguments) == 1
         println(ACCOUNT_URL)
-    elseif command == "activate" && length(arguments) == 1
-        activate(installation())
+    elseif command == "activate" && (length(arguments) == 1 || arguments == ["activate", "--software"])
+        activate(installation(); software=length(arguments)==2)
     elseif command == "renew" && length(arguments) == 1
         activate(installation(); renew=true)
     elseif command == "simulate" && length(arguments) >= 2

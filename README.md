@@ -34,7 +34,14 @@ $env:AIMORA_RUNTIME_HOME = 'C:\Program Files\AIMORA'
 .\bin\aimora-open.ps1 simulate 'C:\Studies\switching.jl'
 ```
 
-In an interactive Windows terminal, the first study opens the activation assistant if no license is installed. For an approved extension, accept the renewal in Center, download the updated file and run `./bin/aimora-open.ps1 renew`. This skips the current license. Use `./bin/aimora-open.ps1 activate` after an approved device change. Automated jobs require prior activation and never open a browser.
+With a compatible Windows installation, the first interactive study opens AIMORA Center. Sign in, match the code on your computer, then review and accept the approved agreement. The assistant installs the license and the study continues. Studio and scripts reuse the same activation in your Windows profile.
+
+- For an approved renewal, accept the new term in Center and run `./bin/aimora-open.ps1 renew`.
+- After an approved transfer, run `./bin/aimora-open.ps1 activate`. For an approved software exception, add `--software`.
+- For offline import, use the installed `Activate.cmd -LicensePath "C:\Downloads\aimora.lic"`.
+- Set `AIMORA_UNATTENDED=1` for batch jobs. Activate beforehand. CI never opens a browser.
+
+Installing the public AIMORA package or cloning this repository does not install the licensed runtime.
 
 The command runs the script with the installed engine and project. Local edits to the pinned engine do not affect that run. If activation fails, the study stops. Use `bin/aimora-open account` to find the account page.
 
