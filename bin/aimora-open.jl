@@ -207,18 +207,30 @@ end
 const ACCOUNT_URL = "https://aimora-access.ahmelkholy.workers.dev/account"
 
 function installation()
-    home = get(ENV, "AIMORA_RUNTIME_HOME", "")
+    default_root = Sys.isapple() ? "/Applications/aimora-studio.app/Contents/Resources/AIMORA" :
+                   Sys.islinux() ? "/opt/aimora" : ""
+    home = get(ENV, "AIMORA_RUNTIME_HOME", default_root)
     isabspath(home) || error("Set AIMORA_RUNTIME_HOME to the installed runtime folder. Sign in at $ACCOUNT_URL")
-    Sys.iswindows() || error("The licensed runtime currently requires Windows x64.")
+    (Sys.iswindows() || Sys.islinux() || Sys.isapple()) || error("Unsupported runtime platform.")
     return home
 end
 
-function activate(home; renew=false)
+function activate(home; renew=false, ensure=false, software=false)
+    any(key -> haskey(ENV,key), ("CI","AIMORA_UNATTENDED")) &&
+        error("Use a preactivated runtime in unattended jobs.")
+    if !Sys.iswindows()
+        assistant = joinpath(home,"AIMORA")
+        isfile(assistant) || error("Missing AIMORA launcher. Check AIMORA_RUNTIME_HOME.")
+        mode = renew ? "renew" : ensure ? "ensure" : "activate"
+        return run(Cmd([assistant,mode]))
+    end
     assistant = joinpath(home, "Activate.ps1")
     isfile(assistant) || error("Missing Windows activation assistant. Check AIMORA_RUNTIME_HOME.")
     powershell = joinpath(ENV["SystemRoot"], "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
-    args = [powershell, "-NoProfile", "-File", assistant]
+    args = [powershell, "-NoProfile", "-ExecutionPolicy", "AllSigned", "-File", assistant]
     renew && push!(args, "-Renew")
+    ensure && push!(args, "-Ensure")
+    software && push!(args, "-Software")
     run(Cmd(args))
 end
 
@@ -226,31 +238,31 @@ function simulate(arguments)
     script = abspath(first(arguments))
     isfile(script) && endswith(lowercase(script), ".jl") || error("Choose an existing .jl study script.")
     home = installation()
-    exe = joinpath(home, "runtime", "bin", "julia.exe")
-    image = joinpath(dirname(exe), "aimora.dll")
+    exe = joinpath(home, "runtime", "bin", Sys.iswindows() ? "julia.exe" : "julia")
+    image = joinpath(dirname(exe), Sys.iswindows() ? "aimora.dll" : Sys.isapple() ? "aimora.dylib" : "aimora.so")
     project = joinpath(home, "environment")
     all(isfile, (exe, image, joinpath(project, "Project.toml"))) ||
         error("Incomplete AIMORA installation. Check AIMORA_RUNTIME_HOME.")
-    license = joinpath(ENV["LOCALAPPDATA"], "AIMORA", "aimora.lic")
-    if !isfile(license)
-        if stdin isa Base.TTY && !haskey(ENV, "CI")
-            activate(home)
-        else
-            println(stderr, "Run Activate.cmd or aimora-open activate before running a study.")
-        end
+    localdata = Sys.iswindows() ? ENV["LOCALAPPDATA"] : joinpath(homedir(),Sys.isapple() ? "Library/Application Support" : ".local/share")
+    license = joinpath(localdata, "AIMORA", "aimora.lic")
+    if stdin isa Base.TTY && !haskey(ENV, "CI") && !haskey(ENV, "AIMORA_UNATTENDED")
+        activate(home; ensure=true)
+    elseif !isfile(license)
+        error("Run aimora-open activate before running a study.")
     end
     # The runtime performs all authorization, including after the assistant exits.
     guard = joinpath(@__DIR__, "licensed-study.jl")
     command = Cmd([exe, "--startup-file=no", "--history-file=no", "--sysimage=$image",
                    "--project=$project", "-L", guard, "--", script, arguments[2:end]...])
-    depot = joinpath(ENV["LOCALAPPDATA"], "AIMORA", "depot")
-    process = run(ignorestatus(addenv(command, "JULIA_DEPOT_PATH" => depot * ";",
-                                    "JULIA_LOAD_PATH" => "@;@stdlib")))
+    depot = joinpath(localdata, "AIMORA", "depot")
+    sep = Sys.iswindows() ? ";" : ":"
+    process = run(ignorestatus(addenv(command, "JULIA_DEPOT_PATH" => depot * sep,
+                                    "JULIA_LOAD_PATH" => "@" * sep * "@stdlib")))
     return Int(process.exitcode)
 end
 
 function usage()
-    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test|account|activate|renew|simulate study.jl [args...]>")
+    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test|account|activate [--software]|renew|simulate study.jl [args...]>")
 end
 
 function main(arguments)
@@ -258,8 +270,8 @@ function main(arguments)
     command = first(arguments)
     if command == "account" && length(arguments) == 1
         println(ACCOUNT_URL)
-    elseif command == "activate" && length(arguments) == 1
-        activate(installation())
+    elseif command == "activate" && (length(arguments) == 1 || arguments == ["activate", "--software"])
+        activate(installation(); software=length(arguments)==2)
     elseif command == "renew" && length(arguments) == 1
         activate(installation(); renew=true)
     elseif command == "simulate" && length(arguments) >= 2
