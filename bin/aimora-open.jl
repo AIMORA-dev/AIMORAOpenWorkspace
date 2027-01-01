@@ -236,12 +236,10 @@ function simulate(arguments)
     all(isfile, (exe, image, joinpath(project, "Project.toml"))) ||
         error("Incomplete AIMORA installation. Check AIMORA_RUNTIME_HOME.")
     license = joinpath(ENV["LOCALAPPDATA"], "AIMORA", "aimora.lic")
-    if !isfile(license)
-        if stdin isa Base.TTY && !haskey(ENV, "CI") && !haskey(ENV, "AIMORA_UNATTENDED")
-            activate(home; ensure=true)
-        else
-            error("Run Activate.cmd or aimora-open activate before running a study.")
-        end
+    if stdin isa Base.TTY && !haskey(ENV, "CI") && !haskey(ENV, "AIMORA_UNATTENDED")
+        activate(home; ensure=true)
+    elseif !isfile(license)
+        error("Run Activate.cmd or aimora-open activate before running a study.")
     end
     # The runtime performs all authorization, including after the assistant exits.
     guard = joinpath(@__DIR__, "licensed-study.jl")
