@@ -207,7 +207,9 @@ end
 const ACCOUNT_URL = "https://aimora-access.ahmelkholy.workers.dev/account"
 
 function installation()
-    home = get(ENV, "AIMORA_RUNTIME_HOME", "")
+    default_root = Sys.isapple() ? "/Applications/aimora-studio.app/Contents/Resources/AIMORA" :
+                   Sys.islinux() ? "/opt/aimora" : ""
+    home = get(ENV, "AIMORA_RUNTIME_HOME", default_root)
     isabspath(home) || error("Set AIMORA_RUNTIME_HOME to the installed runtime folder. Sign in at $ACCOUNT_URL")
     (Sys.iswindows() || Sys.islinux() || Sys.isapple()) || error("Unsupported runtime platform.")
     return home
