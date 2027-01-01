@@ -34,7 +34,7 @@ $env:AIMORA_RUNTIME_HOME = 'C:\Program Files\AIMORA'
 .\bin\aimora-open.ps1 simulate 'C:\Studies\switching.jl'
 ```
 
-In an interactive Windows terminal, the first study opens the activation assistant if no license is installed. To renew or replace an activation, use `./bin/aimora-open.ps1 activate`. Automated jobs require prior activation and never open a browser.
+In an interactive Windows terminal, the first study opens the activation assistant if no license is installed. For an approved extension, accept the renewal in Center, download the updated file and run `./bin/aimora-open.ps1 renew`. This skips the current license. Use `./bin/aimora-open.ps1 activate` after an approved device change. Automated jobs require prior activation and never open a browser.
 
 The command runs the script with the installed engine and project. Local edits to the pinned engine do not affect that run. If activation fails, the study stops. Use `bin/aimora-open account` to find the account page.
 

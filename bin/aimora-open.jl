@@ -213,11 +213,13 @@ function installation()
     return home
 end
 
-function activate(home)
+function activate(home; renew=false)
     assistant = joinpath(home, "Activate.ps1")
     isfile(assistant) || error("Missing Windows activation assistant. Check AIMORA_RUNTIME_HOME.")
     powershell = joinpath(ENV["SystemRoot"], "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
-    run(Cmd([powershell, "-NoProfile", "-File", assistant]))
+    args = [powershell, "-NoProfile", "-File", assistant]
+    renew && push!(args, "-Renew")
+    run(Cmd(args))
 end
 
 function simulate(arguments)
@@ -248,7 +250,7 @@ function simulate(arguments)
 end
 
 function usage()
-    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test|account|activate|simulate study.jl [args...]>")
+    println("usage: aimora-open <init|doctor|status [--machine]|lock|verify-lock|test|account|activate|renew|simulate study.jl [args...]>")
 end
 
 function main(arguments)
@@ -258,6 +260,8 @@ function main(arguments)
         println(ACCOUNT_URL)
     elseif command == "activate" && length(arguments) == 1
         activate(installation())
+    elseif command == "renew" && length(arguments) == 1
+        activate(installation(); renew=true)
     elseif command == "simulate" && length(arguments) >= 2
         return simulate(arguments[2:end])
     elseif command == "init" && length(arguments) == 1
