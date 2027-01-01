@@ -27,12 +27,13 @@ You can clone the workspace, edit models and run public tests without an account
 
 1. [Sign in to AIMORA Center](https://aimora-access.ahmelkholy.workers.dev/account) and request access. Research use requires approval. Industry also requires confirmed payment.
 2. Once you receive the Windows package, accept your agreement in Center during activation. Activation is tied to this Windows installation for the approved three or twelve months.
-3. In PowerShell, set the installation directory and select a trusted Julia study script. Replace both example paths with your own.
+3. Open a new PowerShell window after installation. From the OpenWorkspace root, run the example included in the Windows package. The installer sets `AIMORA_RUNTIME_HOME` for your account.
 
 ```powershell
-$env:AIMORA_RUNTIME_HOME = 'C:\Program Files\AIMORA'
-.\bin\aimora-open.ps1 simulate 'C:\Studies\switching.jl'
+.\bin\aimora-open.ps1 simulate (Join-Path $env:AIMORA_RUNTIME_HOME 'license-example.jl')
 ```
+
+A successful run prints **AIMORA license verified**. To run your own study, replace the expression in parentheses with the path to your Julia script. If the variable is missing, restart your terminal and check that AIMORA is installed. The default installation folder is `$env:LOCALAPPDATA\Programs\AIMORA`.
 
 With a compatible Windows installation, the first interactive study opens AIMORA Center. Sign in, match the code on your computer, then review and accept the approved agreement. The assistant installs the license and the study continues. Studio and scripts reuse the same activation in your Windows profile.
 
